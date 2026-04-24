@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAB – Language in Action</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1848C8;
+  --blue2:#2563EB;
+  --blue3:#60A5FA;
+  --blue-l:#DBEAFE;
+  --blue-ll:#EFF6FF;
+  --navy:#0F1D4A;
+  --sky:#38BDF8;
+  --rose:#F43F7A;
+  --rose-l:#FFE4EF;
+  --orange:#F97316;
+  --orange-l:#FFF0E6;
+  --yellow:#F59E0B;
+  --yellow-l:#FEF9C3;
+  --cyan:#06B6D4;
+  --cyan-l:#CFFAFE;
+  --ink:#0F172A;
+  --white:#FFFFFF;
+  --offwhite:#F7F9FF;
+  --muted:#64748B;
+  --border:#CBD5E1;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--offwhite);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Syne',sans-serif}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:white;
+  border-bottom:2px solid var(--blue-l);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:60px;
+  box-shadow:0 2px 16px rgba(24,72,200,0.08);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:4px;color:var(--blue);line-height:1}
+.logo span{color:var(--muted);font-size:0.78rem;font-family:'DM Sans',sans-serif;letter-spacing:0.5px;display:block;margin-top:-4px;font-weight:400}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:0.3px;transition:color 0.2s}
+.nav-links a:hover{color:var(--blue)}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 40%, #FFF0F9 70%, #FFF8F0 100%);
+  min-height:90vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+  padding:5rem 4rem;gap:3rem;align-items:center;
+}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.35;pointer-events:none}
+.blob1{width:500px;height:500px;background:var(--blue2);top:-150px;right:-80px}
+.blob2{width:350px;height:350px;background:var(--rose);bottom:-100px;left:-60px}
+.blob3{width:280px;height:280px;background:var(--yellow);top:30%;right:25%;opacity:0.2}
+.hero-left{position:relative;z-index:1}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem}
+.hero-eyebrow::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--blue2),transparent)}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,7vw,8rem);line-height:0.9;letter-spacing:3px;margin-bottom:0.5rem}
+.hero h1 .w1{color:var(--navy)}
+.hero h1 .w2{color:var(--blue2)}
+.hero h1 .w3{color:var(--rose)}
+.hero-desc{font-size:1rem;color:var(--muted);line-height:1.8;max-width:460px;margin:1.5rem 0 2.25rem;padding-left:1rem;border-left:3px solid var(--blue2)}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:6px;font-size:13.5px;font-weight:600;text-decoration:none;display:inline-block;transition:all 0.15s;font-family:'DM Sans',sans-serif;border:none;cursor:pointer}
+.btn-blue{background:var(--blue2);color:white}
+.btn-blue:hover{background:#1A4FD8;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,0.35)}
+.btn-rose{background:var(--rose);color:white}
+.btn-rose:hover{background:#E0256A;transform:translateY(-2px);box-shadow:0 8px 24px rgba(244,63,122,0.35)}
+
+.hero-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:1rem}
+.hcard{border-radius:14px;padding:1.2rem 1.5rem;background:white;box-shadow:0 4px 20px rgba(0,0,0,0.07);display:flex;gap:1rem;align-items:flex-start;border:1.5px solid transparent;transition:transform 0.2s}
+.hcard:hover{transform:translateY(-3px)}
+.hcard-dot{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.hd1{background:var(--blue-l)}.hd2{background:var(--rose-l)}.hd3{background:var(--orange-l)}
+.hcard-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.hl1{color:var(--blue2)}.hl2{color:var(--rose)}.hl3{color:var(--orange)}
+.hcard-val{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--ink);line-height:1.3}
+.hcard-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.hcard.hc1{border-color:var(--blue-l)}.hcard.hc2{border-color:var(--rose-l)}.hcard.hc3{border-color:var(--orange-l)}
+
+/* TICKER */
+.ticker{padding:11px 0;overflow:hidden;white-space:nowrap;background:var(--blue2)}
+.ticker-inner{display:inline-flex;animation:tick 32s linear infinite}
+.ticker-inner span{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;color:rgba(255,255,255,0.9);padding:0 2rem}
+.ticker-inner .dot{color:var(--yellow);padding:0 0.5rem;font-size:1.3rem}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION BASICS */
+.section-chip{display:inline-block;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;margin-bottom:1rem}
+.chip-blue{background:var(--blue-l);color:var(--blue)}
+.chip-rose{background:var(--rose-l);color:var(--rose)}
+.chip-orange{background:var(--orange-l);color:var(--orange)}
+.chip-cyan{background:var(--cyan-l);color:var(--cyan)}
+.chip-yellow{background:var(--yellow-l);color:#92400E}
+.section-title{font-size:clamp(2rem,3.5vw,2.8rem);font-weight:800;color:var(--ink);margin-bottom:0.75rem;line-height:1.1}
+.section-sub{font-size:1rem;color:var(--muted);max-width:640px;line-height:1.75;margin-bottom:2.75rem}
+
+/* ABOUT */
+.about{padding:5rem 4rem;background:white}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.pillars{display:flex;flex-direction:column;gap:1rem}
+.pillar{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;border-radius:12px;border:1.5px solid #EEF2FF;transition:all 0.2s;background:var(--offwhite)}
+.pillar:hover{border-color:var(--blue2);background:var(--blue-ll)}
+.pi-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.pi1{background:var(--blue-l)}.pi2{background:var(--rose-l)}.pi3{background:var(--orange-l)}.pi4{background:var(--yellow-l)}
+.pillar-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:4px}
+.pillar-text{font-size:13px;color:var(--muted);line-height:1.65}
+.mission-box{background:var(--navy);border-radius:20px;padding:2.5rem;color:white;position:relative;overflow:hidden}
+.mission-box::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.4),transparent 70%);top:-80px;right:-80px;pointer-events:none}
+.mission-box::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,63,122,0.3),transparent 70%);bottom:-60px;left:-40px;pointer-events:none}
+.mq{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--blue3);line-height:1;margin-bottom:-1rem;opacity:0.7;position:relative;z-index:1}
+.mission-text{font-size:1rem;line-height:1.85;color:rgba(255,255,255,0.78);margin-bottom:2rem;position:relative;z-index:1}
+.mission-text strong{color:var(--sky)}
+.mstats{display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;position:relative;z-index:1}
+.mstat{border-radius:10px;padding:1rem;text-align:center}
+.ms1{background:rgba(37,99,235,0.2);border:1px solid rgba(96,165,250,0.2)}
+.ms2{background:rgba(244,63,122,0.15);border:1px solid rgba(244,63,122,0.2)}
+.ms3{background:rgba(6,182,212,0.15);border:1px solid rgba(6,182,212,0.2)}
+.ms4{background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.2)}
+.mstat-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:1px}
+.n1{color:var(--sky)}.n2{color:#FF8DB5}.n3{color:#67E8F9}.n4{color:#FDBA74}
+.mstat-label{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.5px}
+
+/* TEAM */
+.team{padding:5rem 4rem;background:var(--offwhite)}
+.team-pi{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;background:white;border-radius:16px;padding:2rem 2.5rem;margin-bottom:2rem;border:2px solid var(--blue-l);box-shadow:0 4px 24px rgba(24,72,200,0.07)}
+.pi-av{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--rose));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:white;flex-shrink:0}
+.pi-name{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+.pi-title{font-size:13px;color:var(--blue2);font-weight:600;margin-bottom:8px}
+.pi-bio{font-size:13px;color:var(--muted);line-height:1.65}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.1rem}
+.member{background:white;border-radius:12px;overflow:hidden;border:1.5px solid var(--border);transition:all 0.2s}
+.member:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.1)}
+.member-top{height:72px;display:flex;align-items:center;justify-content:center}
+.mt1{background:var(--blue2)}.mt2{background:var(--rose)}.mt3{background:var(--orange)}
+.mt4{background:var(--cyan)}.mt5{background:var(--yellow)}.mt6{background:#7C3AED}
+.m-av{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:white}
+.mt5 .m-av{color:var(--ink)}
+.mbody{padding:0.9rem 1rem 1.1rem}
+.m-name{font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;margin-bottom:3px;color:var(--ink)}
+.m-role{font-size:10.5px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:5px}
+.r-phd{color:var(--blue2)}.r-ma{color:var(--rose)}.r-prof{color:var(--orange)}.r-ra{color:var(--cyan)}
+.m-focus{font-size:11.5px;color:var(--muted);line-height:1.5}
+.join-card{background:linear-gradient(135deg,var(--blue2),var(--rose));border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.join-card h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:white;margin-bottom:0.5rem}
+.join-card p{font-size:12.5px;color:rgba(255,255,255,0.8);line-height:1.55;margin-bottom:1rem}
+.join-btn{background:white;color:var(--blue2);border:none;border-radius:4px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;align-self:flex-start;text-decoration:none;display:inline-block}
+
+/* AGENDA */
+.agenda{padding:5rem 4rem;background:white}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.event-card{border-radius:14px;overflow:hidden;border:1.5px solid var(--border);background:var(--offwhite);transition:all 0.2s}
+.event-card:hover{border-color:var(--blue2);transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,99,235,0.1)}
+.event-top{height:6px}
+.et1{background:linear-gradient(90deg,var(--blue2),var(--sky))}
+.et2{background:linear-gradient(90deg,var(--rose),#FF8DB5)}
+.et3{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.et4{background:linear-gradient(90deg,var(--cyan),var(--blue3))}
+.et5{background:linear-gradient(90deg,var(--yellow),var(--orange))}
+.et6{background:linear-gradient(90deg,var(--rose),var(--orange))}
+.event-header{padding:1rem 1.25rem 0.5rem;display:flex;justify-content:space-between;align-items:flex-start}
+.event-date{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;line-height:1;letter-spacing:1px;color:var(--navy)}
+.event-month{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.event-badge{font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:4px 11px;border-radius:100px;white-space:nowrap}
+.eb-conf{background:var(--blue-l);color:var(--blue)}
+.eb-talk{background:var(--rose-l);color:var(--rose)}
+.eb-work{background:var(--orange-l);color:var(--orange)}
+.eb-pub{background:var(--yellow-l);color:#92400E}
+.event-body{padding:0.25rem 1.25rem 1.25rem}
+.event-title{font-family:'Syne',sans-serif;font-size:0.93rem;font-weight:700;margin-bottom:5px;line-height:1.35;color:var(--ink)}
+.event-detail{font-size:12.5px;color:var(--muted);line-height:1.5}
+.event-who{font-size:11px;color:#94A3B8;margin-top:7px;padding-top:7px;border-top:1px solid var(--border)}
+
+/* PUBLICATIONS */
+.publications{padding:5rem 4rem;background:var(--offwhite)}
+.pub-list{display:flex;flex-direction:column;gap:1rem}
+.pub{background:white;border-radius:12px;padding:1.25rem 1.5rem;display:grid;grid-template-columns:62px 1fr;gap:1.25rem;align-items:start;border:1.5px solid var(--border);transition:all 0.2s}
+.pub:hover{border-color:var(--blue2);box-shadow:0 6px 20px rgba(37,99,235,0.09)}
+.pub-yr{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:1px;line-height:1;text-align:center;padding-top:4px}
+.y24{color:var(--blue2)}.y23{color:var(--rose)}.y22{color:var(--orange)}.y21{color:var(--cyan)}.y20{color:var(--yellow)}
+.pub-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;line-height:1.4;margin-bottom:4px;color:var(--ink)}
+.pub-authors{font-size:12px;color:var(--muted);margin-bottom:3px}
+.pub-journal{font-size:12px;font-weight:700}
+.pj1{color:var(--blue2)}.pj2{color:var(--rose)}.pj3{color:var(--orange)}.pj4{color:var(--cyan)}.pj5{color:#7C3AED}
+.pub-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:7px}
+.ptag{font-size:10.5px;padding:3px 10px;border-radius:100px;font-weight:600}
+.pta{background:var(--blue-l);color:var(--blue)}
+.ptb{background:var(--rose-l);color:var(--rose)}
+.ptc{background:var(--orange-l);color:var(--orange)}
+.ptd{background:var(--yellow-l);color:#92400E}
+
+/* AWARDS */
+.awards{padding:5rem 4rem;background:white}
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem}
+.award-card{border-radius:14px;padding:1.5rem;border:2px solid transparent;background:var(--offwhite);transition:all 0.2s;position:relative;overflow:hidden}
+.award-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.ac1{border-color:var(--blue-l)}.ac1::before{background:linear-gradient(90deg,var(--blue2),var(--sky))}
+.ac2{border-color:var(--rose-l)}.ac2::before{background:linear-gradient(90deg,var(--rose),#FF8DB5)}
+.ac3{border-color:var(--orange-l)}.ac3::before{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.ac4{border-color:var(--yellow-l)}.ac4::before{background:linear-gradient(90deg,var(--yellow),var(--orange))}
+.ac5{border-color:var(--cyan-l)}.ac5::before{background:linear-gradient(90deg,var(--cyan),var(--blue3))}
+.award-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+.award-icon{font-size:1.6rem;margin-bottom:0.75rem}
+.award-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:5px}
+.award-body{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:0.85rem}
+.award-amount{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:1px}
+.aa1{color:var(--blue2)}.aa2{color:var(--rose)}.aa3{color:var(--orange)}.aa4{color:var(--yellow)}.aa5{color:var(--cyan)}
+.award-year{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:1px;text-transform:uppercase}
+
+/* FOOTER */
+footer{background:var(--navy);padding:3rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:5px;color:var(--blue3);line-height:1}
+.footer-sub{font-size:13px;color:rgba(255,255,255,0.35);margin-top:4px}
+.footer-contact{font-size:12.5px;color:rgba(255,255,255,0.25);margin-top:5px}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:13px;transition:color 0.2s}
+.footer-links a:hover{color:var(--blue3)}
+
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LAB<span>Language in Action · FIU</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#agenda">Agenda</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="hero-left fade-up">
+    <div class="hero-eyebrow">Florida International University · Teaching &amp; Learning</div>
+    <h1>
+      <span class="w1">Language</span>
+      <span class="w2">IN</span>
+      <span class="w3">Action</span>
+    </h1>
+    <p class="hero-desc">A research community of scholars, graduate students, and education professionals united by a passion for languages — exploring bilingualism, translanguaging, and multilingual learning across South Florida and beyond.</p>
+    <div class="btn-row">
+      <a href="#about" class="btn btn-blue">Meet the Lab</a>
+      <a href="#publications" class="btn btn-rose">Our Research</a>
+    </div>
+  </div>
+  <div class="hero-right fade-up">
+    <div class="hcard hc1">
+      <div class="hcard-dot hd1">💰</div>
+      <div>
+        <div class="hcard-label hl1">Active Grant Funding</div>
+        <div class="hcard-val">$4M+ from U.S. Department of Education</div>
+        <div class="hcard-sub">2 major national grants · TLC &amp; Project SEEDS</div>
+      </div>
+    </div>
+    <div class="hcard hc2">
+      <div class="hcard-dot hd2">👥</div>
+      <div>
+        <div class="hcard-label hl2">Research Community</div>
+        <div class="hcard-val">MA &amp; PhD students + Education professionals</div>
+        <div class="hcard-sub">Miami-Dade &amp; Broward County schools</div>
+      </div>
+    </div>
+    <div class="hcard hc3">
+      <div class="hcard-dot hd3">📚</div>
+      <div>
+        <div class="hcard-label hl3">Published In</div>
+        <div class="hcard-val">TESOL Quarterly · Bilingual Research Journal</div>
+        <div class="hcard-sub">Language and Education · and more</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>BILINGUAL EDUCATION</span><span class="dot">◆</span><span>TRANSLANGUAGING</span><span class="dot">◆</span><span>LANGUAGE IDEOLOGIES</span><span class="dot">◆</span><span>EMERGENT BILINGUALISM</span><span class="dot">◆</span><span>TEACHER EDUCATION</span><span class="dot">◆</span><span>MULTILINGUAL PEDAGOGY</span><span class="dot">◆</span><span>TESOL</span><span class="dot">◆</span><span>LANGUAGE IN ACTION</span><span class="dot">◆</span>
+    <span>BILINGUAL EDUCATION</span><span class="dot">◆</span><span>TRANSLANGUAGING</span><span class="dot">◆</span><span>LANGUAGE IDEOLOGIES</span><span class="dot">◆</span><span>EMERGENT BILINGUALISM</span><span class="dot">◆</span><span>TEACHER EDUCATION</span><span class="dot">◆</span><span>MULTILINGUAL PEDAGOGY</span><span class="dot">◆</span><span>TESOL</span><span class="dot">◆</span><span>LANGUAGE IN ACTION</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="fade-up">
+    <div class="section-chip chip-blue">About the Lab</div>
+    <h2 class="section-title">Where language meets action</h2>
+    <p class="section-sub">LAB is a space where graduate students, educators, and researchers come together to think deeply about language — in classrooms, communities, and policy. Rooted at FIU and connected to South Florida's richly multilingual communities.</p>
+  </div>
+  <div class="about-grid fade-up">
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pi-icon pi1">🌍</div>
+        <div>
+          <div class="pillar-title">Multilingual Community</div>
+          <div class="pillar-text">Teachers, researchers, MA students, PhD candidates, and education professionals — connected by a shared love of languages and a commitment to equitable multilingual education.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pi-icon pi2">🔬</div>
+        <div>
+          <div class="pillar-title">Translanguaging Research</div>
+          <div class="pillar-text">We study how multilingual students and teachers use their full linguistic repertoires dynamically — and how schools can better support these practices.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pi-icon pi3">📖</div>
+        <div>
+          <div class="pillar-title">Language Ideologies</div>
+          <div class="pillar-text">We investigate how beliefs about language — whose language counts, what "proper" language looks like — shape classroom practice and student identity.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pi-icon pi4">✊</div>
+        <div>
+          <div class="pillar-title">Advocacy &amp; Impact</div>
+          <div class="pillar-text">Our work extends into policy advocacy through FABE, NABE, AERA, and LULAC — turning research into real change for bilingual students across Florida.</div>
+        </div>
+      </div>
+    </div>
+    <div class="mission-box">
+      <div class="mq">"</div>
+      <div class="mission-text">Every language a child carries is an <strong>asset, not a barrier</strong>. LAB exists to make that belief visible in classrooms, in scholarship, and in policy — one study, one teacher, one conversation at a time.</div>
+      <div class="mstats">
+        <div class="mstat ms1"><div class="mstat-num n1">$4M+</div><div class="mstat-label">Grant Funding</div></div>
+        <div class="mstat ms2"><div class="mstat-num n2">2</div><div class="mstat-label">Federal Grants</div></div>
+        <div class="mstat ms3"><div class="mstat-num n3">15+</div><div class="mstat-label">Publications</div></div>
+        <div class="mstat ms4"><div class="mstat-num n4">50+</div><div class="mstat-label">Teachers Trained</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="fade-up" style="margin-bottom:2rem">
+    <div class="section-chip chip-rose">Our People</div>
+    <h2 class="section-title">The LAB community</h2>
+    <p class="section-sub">Scholars at different stages — from master's students to seasoned professionals — united by a passion for languages and multilingual education research.</p>
+  </div>
+  <div class="team-pi fade-up">
+    <div class="pi-av">RP</div>
+    <div>
+      <div class="pi-name">Dr. Ryan W. Pontier</div>
+      <div class="pi-title">Lab Director · Associate Professor &amp; Associate Department Chair, FIU</div>
+      <div class="pi-bio">Former dual-language teacher in Florida and Texas (Teach For America, Rio Grande Valley). Past President of FABE · Past co-chair, NABE Research &amp; Evaluation SIG · Member, AERA Bilingual Education Research SIG Advocacy Working Group · Chair, LULAC Florida Government &amp; Media Relations Committee. PhD, University of Miami.</div>
+    </div>
+  </div>
+  <div class="team-grid fade-up">
+    <div class="member">
+      <div class="member-top mt1"><div class="m-av">M1</div></div>
+      <div class="mbody"><div class="m-name">Member Name</div><div class="m-role r-phd">PhD Student</div><div class="m-focus">Research focus to be added</div></div>
+    </div>
+    <div class="member">
+      <div class="member-top mt2"><div class="m-av">M2</div></div>
+      <div class="mbody"><div class="m-name">Member Name</div><div class="m-role r-phd">PhD Student</div><div class="m-focus">Research focus to be added</div></div>
+    </div>
+    <div class="member">
+      <div class="member-top mt3"><div class="m-av">M3</div></div>
+      <div class="mbody"><div class="m-name">Member Name</div><div class="m-role r-ma">MA Student</div><div class="m-focus">Research focus to be added</div></div>
+    </div>
+    <div class="member">
+      <div class="member-top mt4"><div class="m-av">M4</div></div>
+      <div class="mbody"><div class="m-name">Member Name</div><div class="m-role r-ma">MA Student</div><div class="m-focus">Research focus to be added</div></div>
+    </div>
+    <div class="member">
+      <div class="member-top mt5"><div class="m-av" style="color:var(--ink)">M5</div></div>
+      <div class="mbody"><div class="m-name">Member Name</div><div class="m-role r-prof">Education Professional</div><div class="m-focus">Research focus to be added</div></div>
+    </div>
+    <div class="join-card">
+      <div>
+        <h4>Join the LAB</h4>
+        <p>Passionate about multilingual education? We'd love to connect with you.</p>
+      </div>
+      <a href="mailto:rpontier@fiu.edu" class="join-btn">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="agenda" id="agenda">
+  <div class="fade-up">
+    <div class="section-chip chip-orange">Upcoming Events</div>
+    <h2 class="section-title">Lab agenda</h2>
+    <p class="section-sub">Conferences, talks, workshops, and publications on the horizon.</p>
+  </div>
+  <div class="events-grid fade-up">
+    <div class="event-card">
+      <div class="event-top et1"></div>
+      <div class="event-header"><div><div class="event-date">14</div><div class="event-month">June 2025</div></div><span class="event-badge eb-conf">Conference</span></div>
+      <div class="event-body"><div class="event-title">NABE Annual Conference — Presentation</div><div class="event-detail">National Association for Bilingual Education · Washington, D.C.</div><div class="event-who">Dr. Pontier + LAB members</div></div>
+    </div>
+    <div class="event-card">
+      <div class="event-top et2"></div>
+      <div class="event-header"><div><div class="event-date">22</div><div class="event-month">July 2025</div></div><span class="event-badge eb-work">Workshop</span></div>
+      <div class="event-body"><div class="event-title">TLC Teacher Training — Miami-Dade Cohort</div><div class="event-detail">Creating Translanguaging Classrooms Grant · Miami-Dade County Schools</div><div class="event-who">TLC Project Team</div></div>
+    </div>
+    <div class="event-card">
+      <div class="event-top et3"></div>
+      <div class="event-header"><div><div class="event-date">05</div><div class="event-month">Sep 2025</div></div><span class="event-badge eb-talk">Invited Talk</span></div>
+      <div class="event-body"><div class="event-title">Translanguaging in Early Childhood — Invited Lecture</div><div class="event-detail">FIU College of Arts, Sciences &amp; Education · Miami, FL</div><div class="event-who">Dr. Pontier</div></div>
+    </div>
+    <div class="event-card">
+      <div class="event-top et4"></div>
+      <div class="event-header"><div><div class="event-date">12</div><div class="event-month">Oct 2025</div></div><span class="event-badge eb-conf">Conference</span></div>
+      <div class="event-body"><div class="event-title">AERA Annual Meeting — Paper Presentation</div><div class="event-detail">American Educational Research Association · Bilingual Ed. Research SIG</div><div class="event-who">LAB PhD Students</div></div>
+    </div>
+    <div class="event-card">
+      <div class="event-top et5"></div>
+      <div class="event-header"><div><div class="event-date">TBD</div><div class="event-month">Fall 2025</div></div><span class="event-badge eb-pub">Publication</span></div>
+      <div class="event-body"><div class="event-title">New Article — TESOL Quarterly (forthcoming)</div><div class="event-detail">Manuscript under review · details to be announced</div><div class="event-who">LAB Research Team</div></div>
+    </div>
+    <div class="event-card">
+      <div class="event-top et6"></div>
+      <div class="event-header"><div><div class="event-date">08</div><div class="event-month">Nov 2025</div></div><span class="event-badge eb-work">Workshop</span></div>
+      <div class="event-body"><div class="event-title">Project SEEDS — Broward County Training</div><div class="event-detail">Supporting Educators Educating Diverse Students · Broward County</div><div class="event-who">SEEDS Project Team</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="publications" id="publications">
+  <div class="fade-up">
+    <div class="section-chip chip-cyan">Publications</div>
+    <h2 class="section-title">Scholarship &amp; impact</h2>
+    <p class="section-sub">Selected group publications in peer-reviewed journals. Update with your group's actual references.</p>
+  </div>
+  <div class="pub-list fade-up">
+    <div class="pub"><div class="pub-yr y24">2024</div><div><div class="pub-title">Teachers' translanguaging practices and ideological stances in dual-language classrooms</div><div class="pub-authors">Pontier, R. W., &amp; LAB Research Team</div><div class="pub-journal pj1">TESOL Quarterly</div><div class="pub-tags"><span class="ptag pta">Translanguaging</span><span class="ptag ptb">Language Ideologies</span></div></div></div>
+    <div class="pub"><div class="pub-yr y23">2023</div><div><div class="pub-title">Emergent bilingualism and language socialization in early childhood multilingual settings</div><div class="pub-authors">Pontier, R. W., &amp; LAB Research Team</div><div class="pub-journal pj2">Bilingual Research Journal</div><div class="pub-tags"><span class="ptag ptb">Emergent Bilingualism</span><span class="ptag ptc">Early Childhood</span></div></div></div>
+    <div class="pub"><div class="pub-yr y22">2022</div><div><div class="pub-title">Language ideologies and instructional decision-making in PreK bilingual education programs</div><div class="pub-authors">Pontier, R. W., &amp; LAB Research Team</div><div class="pub-journal pj3">Language and Education</div><div class="pub-tags"><span class="ptag pta">Language Ideologies</span><span class="ptag ptd">Teacher Education</span></div></div></div>
+    <div class="pub"><div class="pub-yr y21">2021</div><div><div class="pub-title">Supporting multilingual learners: Professional development frameworks for general education teachers</div><div class="pub-authors">Pontier, R. W., &amp; LAB Research Team</div><div class="pub-journal pj4">Journal of Teacher Education</div><div class="pub-tags"><span class="ptag ptc">Teacher PD</span><span class="ptag pta">Multilingual Ed.</span></div></div></div>
+    <div class="pub"><div class="pub-yr y20">2020</div><div><div class="pub-title">Hispanic-Serving School Districts and the promise of equitable multilingual education</div><div class="pub-authors">Pontier, R. W., &amp; LAB Research Team</div><div class="pub-journal pj5">Urban Education</div><div class="pub-tags"><span class="ptag ptb">Language Policy</span><span class="ptag pta">Equity</span></div></div></div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards" id="awards">
+  <div class="fade-up">
+    <div class="section-chip chip-yellow">Grants &amp; Awards</div>
+    <h2 class="section-title">Recognition &amp; funding</h2>
+    <p class="section-sub">Competitive grants and recognitions that fuel the LAB's research and teacher development mission.</p>
+  </div>
+  <div class="awards-grid fade-up">
+    <div class="award-card ac1"><div class="award-icon">🏆</div><div class="award-title">Creating Translanguaging Classrooms (TLC)</div><div class="award-body">National Professional Development Grant · Office of English Language Acquisition · U.S. Dept. of Education. Trains PreK–2 teachers and paraprofessionals in Miami-Dade and Broward County.</div><div class="award-amount aa1">$2.5M · 5 Years</div><div class="award-year">Awarded 2021</div></div>
+    <div class="award-card ac2"><div class="award-icon">🎓</div><div class="award-title">Project SEEDS</div><div class="award-body">Augustus F. Hawkins Centers of Excellence · U.S. Dept. of Education. Co-PI grant supporting a teacher residency model recruiting diverse candidates in hard-to-staff Miami-Dade schools.</div><div class="award-amount aa2">$1.55M · 4 Years</div><div class="award-year">Awarded 2022</div></div>
+    <div class="award-card ac3"><div class="award-icon">🌐</div><div class="award-title">Spencer Foundation Conference Grant</div><div class="award-body">Supported the Conference on Emerging Hispanic-Serving School Districts — bringing together school-based professionals to address equity in multilingual education contexts.</div><div class="award-amount aa3">Conference Grant</div><div class="award-year">Past Award</div></div>
+    <div class="award-card ac4"><div class="award-icon">📣</div><div class="award-title">FABE Leadership Recognition</div><div class="award-body">Past President of the Florida Association for Bilingual Education — recognized for leadership and advocacy on behalf of bilingual learners and educators across Florida.</div><div class="award-amount aa4">State Leadership</div><div class="award-year">Dr. Pontier</div></div>
+    <div class="award-card ac5"><div class="award-icon">✦</div><div class="award-title">Add Your Award Here</div><div class="award-body">Add your group's fellowships, student awards, or recognitions here. This section is ready for the LAB to populate with real achievements.</div><div class="award-amount aa5">To be added</div><div class="award-year">Your LAB</div></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-brand">LAB</div>
+    <div class="footer-sub">Language in Action · Department of Teaching &amp; Learning · FIU College of Arts, Sciences &amp; Education</div>
+    <div class="footer-contact">rpontier@fiu.edu · ZEB 257A · 305-348-3393</div>
+  </div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#team">Team</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#publications">Publications</a>
+    <a href="#awards">Awards</a>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:0.08});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t)t.scrollIntoView({behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
